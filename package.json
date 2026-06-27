@@ -1,0 +1,46 @@
+{
+  "name": "aci-cn-qq-bot",
+  "plugin": "ACI-CN QQ Bot",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "index.mjs",
+  "description": "ACI-CN QQ Bot plugin for NapCat",
+  "author": "Windofxy",
+  "license": "MIT",
+  "keywords": [
+    "aci-cn",
+    "napcat",
+    "qq",
+    "bot",
+    "plugin"
+  ],
+  "napcat": {
+    "tags": [
+      "工具"
+    ],
+    "minVersion": "4.14.0",
+    "homepage": ""
+  },
+  "dependencies": {
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^15.3.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.33",
+    "@types/ws": "^8.18.1",
+    "napcat-plugin-debug-cli": "^1.2.8",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1"
+  },
+  "scripts": {
+    "build": "vite build",
+    "build:webui": "cd src/webui && npm install && npm run build",
+    "dev:webui": "cd src/webui && npm run dev",
+    "watch": "vite build --watch",
+    "dev": "vite build --watch",
+    "push": "vite build",
+    "deploy": "vite build",
+    "typecheck": "tsc --noEmit"
+  }
+}
