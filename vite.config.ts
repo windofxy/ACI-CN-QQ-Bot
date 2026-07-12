@@ -15,7 +15,7 @@ const nodeModules = [
 ].flat();
 
 // 依赖排除（如有外部依赖需排除，在此添加）
-const external: string[] = [];
+const external: string[] = ['ws'];
 
 /**
  * 递归复制目录
@@ -34,6 +34,17 @@ function copyDirRecursive(src: string, dest: string) {
             fs.copyFileSync(srcPath, destPath);
         }
     }
+}
+
+function copyRuntimeDependency(packageName: string, distDir: string) {
+    const srcDir = resolve(__dirname, 'node_modules', packageName);
+    if (!fs.existsSync(srcDir)) {
+        console.warn(`[copy-assets] (;_;) 缺少运行时依赖 ${packageName}，请先执行 npm install`);
+        return;
+    }
+
+    copyDirRecursive(srcDir, resolve(distDir, 'node_modules', packageName));
+    console.log(`[copy-assets] (o'v'o) 已复制运行时依赖 ${packageName}`);
 }
 
 /**
@@ -110,6 +121,8 @@ function copyAssetsPlugin() {
                 }
 
                 // 4. 复制 templates 目录（如果存在）
+                copyRuntimeDependency('ws', distDir);
+
                 const templatesSrc = resolve(__dirname, 'templates');
                 if (fs.existsSync(templatesSrc)) {
                     copyDirRecursive(templatesSrc, resolve(distDir, 'templates'));
